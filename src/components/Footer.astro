@@ -1,0 +1,17 @@
+---
+import { profile } from "../data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="page-container flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {profile.name}</p>
+    <a href="#top" class="inline-flex items-center gap-2 transition-colors hover:text-maroon">
+      {profile.ui.footer.backToTop}
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M6 11V1.5M2 5.5 6 1.5l4 4" fill="none" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Highlights from "../components/Highlights.astro";
+import About from "../components/About.astro";
+import Career from "../components/Career.astro";
+import CaseStudies from "../components/CaseStudies.astro";
+import Skills from "../components/Skills.astro";
+import Education from "../components/Education.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+
+// Urutan section mengikuti profile.ui.nav (nomor "01 — Dampak" dst. diambil dari sana).
+---
+
+<BaseLayout>
+  <Nav slot="header" />
+  <Hero />
+  <Highlights />
+  <About />
+  <Career />
+  <CaseStudies />
+  <Skills />
+  <Education />
+  <Contact />
+  <Footer slot="footer" />
+</BaseLayout>

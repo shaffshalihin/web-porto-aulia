@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { profile } from "../data/profile";
+import SectionLabel from "./SectionLabel.astro";
+
+const { education, ui } = profile;
+// "3.88 / 4.00" → angka utama besar + skala kecil.
+const [gpaValue, gpaScale] = education.gpa.split("/").map((part) => part.trim());
+---
+
+<section id="pendidikan" aria-labelledby="pendidikan-title" class="border-t border-line">
+  <div class="page-container py-24 sm:py-32">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Visual utama -->
+      <figure class="mx-auto w-full max-w-md lg:col-span-5 lg:mx-0 lg:max-w-none">
+        <div class="overflow-hidden" data-reveal-clip>
+          <Image
+            src={education.photo.src}
+            alt={education.photo.alt}
+            widths={[480, 768, 1080, 1440]}
+            sizes="(min-width: 1024px) 38vw, (min-width: 640px) 28rem, 100vw"
+            class="aspect-[4/5] w-full object-cover object-[45%_2%]"
+          />
+        </div>
+      </figure>
+
+      <div class="flex flex-col justify-center lg:col-span-7 lg:col-start-7">
+        <SectionLabel section="pendidikan" />
+
+        <h3 class="mt-10 text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl" data-reveal>
+          {education.school}
+        </h3>
+
+        <dl class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2" data-reveal>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-[0.18em] text-muted">{ui.education.degree}</dt>
+            <dd class="mt-2 text-lg text-ink">{education.degree}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-[0.18em] text-muted">{ui.education.period}</dt>
+            <dd class="mt-2 text-lg text-ink">{education.period}</dd>
+          </div>
+        </dl>
+
+        <dl class="mt-12 border-t border-line pt-10" data-reveal>
+          <dt class="text-xs font-medium uppercase tracking-[0.18em] text-muted">{ui.education.gpa}</dt>
+          <dd class="mt-3 flex items-baseline gap-3 font-serif">
+            <span class="text-7xl font-semibold leading-none tracking-tight text-maroon sm:text-8xl lg:text-9xl">
+              {gpaValue}
+            </span>
+            {gpaScale && <span class="text-2xl text-muted sm:text-3xl">/ {gpaScale}</span>}
+          </dd>
+        </dl>
+
+        <div class="mt-12" data-reveal>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-muted">{ui.education.focus}</p>
+          <ul class="mt-4 grid sm:grid-cols-2 sm:gap-x-10">
+            {
+              education.focus.map((item) => (
+                <li class="flex items-center gap-3 border-b border-line py-3 text-base text-ink">
+                  <span class="h-px w-4 shrink-0 bg-maroon" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

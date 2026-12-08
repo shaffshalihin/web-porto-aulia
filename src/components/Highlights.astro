@@ -1,0 +1,74 @@
+---
+import { profile } from "../data/profile";
+import SectionLabel from "./SectionLabel.astro";
+
+const { highlights } = profile;
+---
+
+<section id="dampak" aria-labelledby="dampak-title" class="border-y border-line bg-paper">
+  <div class="page-container py-20 sm:py-24">
+    <SectionLabel section="dampak" />
+
+    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-0">
+      {
+        highlights.map((item, i) => (
+          <div
+            class:list={["flex flex-col-reverse justify-end lg:px-10", i === 0 && "lg:pl-0", i > 0 && "lg:border-l lg:border-line"]}
+            data-reveal
+            style={`--reveal-delay: ${i * 90}ms`}
+          >
+            <dt class="mt-4 max-w-[16rem] text-sm leading-snug text-muted">{item.label}</dt>
+            <dd class="font-serif text-5xl font-semibold tracking-tight text-maroon sm:text-6xl xl:text-7xl">
+              <span class="sr-only">{item.value}</span>
+              {/* Lapisan tak terlihat menahan lebar akhir supaya tidak bergeser saat menghitung. */}
+              <span class="inline-grid tabular-nums" aria-hidden="true">
+                <span class="invisible col-start-1 row-start-1">{item.value}</span>
+                <span class="col-start-1 row-start-1" data-count={item.value}>{item.value}</span>
+              </span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<script>
+  // Angka menghitung naik saat pertama kali terlihat. Nilai akhir sudah ada di HTML,
+  // jadi tanpa JS / dengan reduced motion angka langsung tampil apa adanya.
+  const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const animate = (el: HTMLElement) => {
+    const match = (el.dataset.count ?? "").match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) return;
+    const [, prefix, numText, suffix] = match;
+    const target = Number(numText);
+    const decimals = numText.split(".")[1]?.length ?? 0;
+    const duration = 1200;
+    const start = performance.now();
+
+    const frame = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${prefix}${(target * eased).toFixed(decimals)}${suffix}`;
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
+  if (!reduce && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            animate(entry.target as HTMLElement);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach((el) => observer.observe(el));
+  }
+</script>

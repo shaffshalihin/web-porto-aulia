@@ -1,0 +1,334 @@
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Token desain "Editorial profesional" (lihat CLAUDE.md). */
+@theme {
+  --color-cream: #f6f1ea; /* latar utama */
+  --color-paper: #fffdf9; /* kartu */
+  --color-ink: #1e1e1e; /* teks utama */
+  --color-muted: #6b6560; /* teks sekunder */
+  --color-line: #e3dcd2; /* garis/pembatas */
+  --color-maroon: #7a1f2b; /* aksen tunggal */
+  --color-maroon-dark: #5f1721; /* hover tombol utama */
+  /* Khusus section gelap (Kontak). */
+  --color-night: #12100f; /* latar gelap */
+  --color-maroon-light: #d27c86; /* aksen marun terang, kontras AA di atas night */
+
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Lebar halaman fluid, maksimal 1440px. */
+  --container-page: 1440px;
+}
+
+:root {
+  /* Padding samping halaman, dipakai semua section lewat .page-container. */
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --nav-height: 4rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Ruang untuk navigasi sticky saat lompat ke anchor. */
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  /* Tekstur grain sangat halus di atas seluruh halaman (SVG kecil, di-tile). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-optical-sizing: auto;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-maroon;
+  }
+  /* Di section gelap, outline marun tua tidak terlihat: pakai marun terang (kontras ≥3:1). */
+  .bg-night :focus-visible {
+    @apply outline-maroon-light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-page;
+    padding-inline: var(--gutter);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-maroon text-paper hover:bg-maroon-dark;
+  }
+  .btn-secondary {
+    @apply border border-ink/25 text-ink hover:border-maroon hover:text-maroon;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+/* Nav + Hero pas satu layar di ≥768px. */
+@media (min-width: 768px) {
+  .hero-height {
+    min-height: calc(100svh - var(--nav-height));
+  }
+}
+
+.hero-name {
+  font-size: clamp(3.25rem, 0.5rem + 9.5vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+/* Foto tetap berwarna: saturasi turun ±12% dan sedikit lebih hangat. */
+.hero-photo {
+  object-position: 55% 60%;
+  filter: saturate(0.88) sepia(0.07);
+  transform-origin: 55% 60%;
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--hero-zoom, 1));
+  will-change: transform;
+}
+@media (min-width: 1440px) {
+  .hero-photo {
+    --hero-zoom: 1.15;
+  }
+}
+
+/* Gradasi bawah ke cream (mobile: lebih panjang karena teks ada di bawah foto). */
+.hero-fade-bottom {
+  background: linear-gradient(
+    to top,
+    var(--color-cream) 0%,
+    var(--color-cream) 30%,
+    color-mix(in srgb, var(--color-cream) 55%, transparent) 60%,
+    transparent 100%
+  );
+}
+@media (min-width: 768px) {
+  .hero-fade-bottom {
+    background: linear-gradient(to top, var(--color-cream), transparent);
+  }
+}
+
+/* Gradasi dari kiri: cream memudar ke dinding granit foto. */
+.hero-fade-left {
+  background: linear-gradient(
+    to right,
+    var(--color-cream) 0%,
+    color-mix(in srgb, var(--color-cream) 88%, transparent) 18%,
+    color-mix(in srgb, var(--color-cream) 45%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+/* Kolom teks Hero di desktop: berhenti sedikit sebelum tepi foto (50vw). */
+@media (min-width: 768px) {
+  .hero-copy {
+    width: calc(50vw - max(0px, (100vw - var(--container-page)) / 2) - var(--gutter) - 2rem);
+  }
+}
+
+/* ---------- Karier ---------- */
+
+.career-tag {
+  display: inline-flex;
+  border-radius: 9999px;
+  border: 1px solid;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.career-tag--work {
+  border-color: color-mix(in srgb, var(--color-maroon) 45%, transparent);
+  color: var(--color-maroon);
+}
+.career-tag--org {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  color: var(--color-muted);
+}
+
+/* Garis timeline marun: skalanya diatur skrip saat scroll (default penuh tanpa JS). */
+.timeline-progress {
+  transform-origin: top;
+  transform: scaleY(var(--timeline-progress, 1));
+  transition: transform 160ms linear;
+}
+
+/* ---------- Studi kasus ---------- */
+
+.case-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding-top: 0.2rem;
+}
+
+/* Placeholder gambar: blok cream bergaris tipis, sampai screenshot yang sudah diblur tersedia. */
+.case-placeholder {
+  background-color: var(--color-cream);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      color-mix(in srgb, var(--color-line) 80%, transparent) 27px,
+      color-mix(in srgb, var(--color-line) 80%, transparent) 28px
+    ),
+    radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--color-maroon) 7%, transparent), transparent 60%);
+}
+
+/* ---------- Keahlian: marquee soft skills ---------- */
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  min-width: max-content;
+  animation: marquee 70s linear infinite;
+}
+@media (min-width: 640px) {
+  .marquee-track {
+    gap: 3rem;
+    padding-right: 3rem;
+  }
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* Tombol jeda hanya berguna bila JS aktif dan animasi berjalan. */
+.marquee-toggle {
+  display: none;
+}
+.js .marquee-toggle {
+  display: inline-flex;
+}
+/* Reduced motion: teks statis dan membungkus, salinan loop disembunyikan. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+    row-gap: 1rem;
+    padding-inline: var(--gutter);
+    margin-inline: auto;
+    max-width: var(--container-page);
+  }
+  .marquee-track[aria-hidden="true"],
+  .js .marquee-toggle {
+    display: none;
+  }
+}
+
+/* ---------- Kontak (satu-satunya section gelap) ---------- */
+
+/* Overlay gelap: <1024px foto memudar ke night di bawah (teks di bawah foto);
+   ≥1024px gradasi dari kanan (teks di kanan, sosok di foto berada di kiri). */
+.contact-overlay {
+  background: linear-gradient(
+    to top,
+    var(--color-night) 0%,
+    var(--color-night) 12%,
+    color-mix(in srgb, var(--color-night) 45%, transparent) 32%,
+    transparent 62%
+  );
+}
+@media (min-width: 1024px) {
+  .contact-overlay {
+    background:
+      linear-gradient(
+        to left,
+        color-mix(in srgb, var(--color-night) 94%, transparent) 0%,
+        color-mix(in srgb, var(--color-night) 82%, transparent) 42%,
+        color-mix(in srgb, var(--color-night) 20%, transparent) 75%,
+        transparent 100%
+      ),
+      linear-gradient(to top, color-mix(in srgb, var(--color-night) 70%, transparent), transparent 40%);
+  }
+}
+
+/* ---------- Animasi ---------- */
+
+/* Animasi masuk saat scroll. Hanya aktif bila JS jalan dan pengguna
+   tidak meminta gerak dikurangi; tanpa JS konten tetap terlihat. */
+/* Hanya untuk layar: saat dicetak, konten tidak boleh tersembunyi. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+    /* Jeda bertahap opsional: style="--reveal-delay: 120ms" */
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Reveal foto: tirai clip-path naik dari bawah, foto sedikit mengecil ke ukuran asli. */
+  .js [data-reveal-clip] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal-clip] img {
+    transform: scale(1.06);
+    transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal-clip].is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+  .js [data-reveal-clip].is-visible img {
+    transform: none;
+  }
+}

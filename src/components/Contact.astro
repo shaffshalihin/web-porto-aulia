@@ -1,0 +1,78 @@
+---
+// Satu-satunya section bertema gelap. Kontak hanya lewat email & LinkedIn (tanpa nomor telepon).
+import { Image } from "astro:assets";
+import { profile } from "../data/profile";
+import { hasCv } from "../lib/cv";
+import SectionLabel from "./SectionLabel.astro";
+
+const { contact, ui } = profile;
+
+const secondary =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-6 py-3 text-sm font-medium text-cream transition-colors duration-200 hover:border-maroon-light hover:text-maroon-light";
+---
+
+<section
+  id="kontak"
+  aria-labelledby="kontak-title"
+  class="relative isolate overflow-hidden bg-night text-cream lg:flex lg:min-h-[90svh]"
+>
+  <!-- <1024px: foto jadi blok atas, teks di bawahnya (sosok di foto tidak tertutup teks).
+       ≥1024px: foto jadi latar penuh, teks di kanan. -->
+  <div class="relative h-[58svh] min-h-80 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
+    <Image
+      src={contact.photo.src}
+      alt={contact.photo.alt}
+      widths={[768, 1080, 1536]}
+      sizes="100vw"
+      class="absolute inset-0 h-full w-full object-cover object-[30%_62%] lg:object-[center_60%]"
+    />
+    <div class="contact-overlay absolute inset-0" aria-hidden="true"></div>
+  </div>
+
+  <div class="page-container relative -mt-20 pb-20 sm:pb-24 lg:mt-0 lg:flex lg:items-center lg:py-24">
+    <div class="w-full lg:ml-auto lg:w-[48%]">
+      <SectionLabel section="kontak" tone="dark" />
+
+      <h3
+        class="mt-8 text-5xl font-semibold leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-7xl xl:text-8xl"
+        data-reveal
+      >
+        {contact.heading}
+      </h3>
+
+      <span class="mt-10 block h-px w-16 bg-maroon-light" aria-hidden="true" data-reveal></span>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+        <a
+          href={`mailto:${contact.email}`}
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:bg-paper"
+        >
+          {ui.sendEmail}
+        </a>
+        <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class={secondary}>
+          {ui.linkedin}
+          <span class="sr-only">{ui.opensNewTab}</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3.5 1.5h7v7M10.5 1.5 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </a>
+        {
+          hasCv && (
+            <a href={profile.cvUrl} download class={secondary}>
+              {ui.downloadCv}
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M7 1v9M3 6.5 7 10.5 11 6.5M2 13h10" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+
+      <p class="mt-8 text-sm text-cream/75" data-reveal>
+        <a href={`mailto:${contact.email}`} class="underline decoration-cream/30 underline-offset-4 hover:text-maroon-light">
+          {contact.email}
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

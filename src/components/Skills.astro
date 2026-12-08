@@ -1,0 +1,103 @@
+---
+// Keahlian: 3 grup sebagai kolom, tools sebagai chip, soft skills sebagai marquee serif.
+import { profile } from "../data/profile";
+import SectionLabel from "./SectionLabel.astro";
+
+const { skillGroups, tools, softSkills, skillsIntro, ui } = profile;
+---
+
+<section id="keahlian" aria-labelledby="keahlian-title" class="border-t border-line bg-paper">
+  <div class="page-container pt-24 sm:pt-32">
+    <SectionLabel section="keahlian" />
+    <p
+      class="mt-10 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl lg:mt-12 lg:text-5xl lg:leading-[1.1]"
+      data-reveal
+    >
+      {skillsIntro}
+    </p>
+
+    <div class="mt-16 grid gap-12 sm:mt-20 md:grid-cols-3 md:gap-10 lg:gap-16">
+      {
+        skillGroups.map((group, i) => (
+          <div class="border-t border-ink pt-6" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <h3 class="text-2xl font-semibold tracking-tight text-ink">{group.name}</h3>
+            <ul class="mt-6">
+              {group.items.map((item) => (
+                <li class="flex items-center gap-3 border-b border-line py-3 text-base text-ink/85">
+                  <span class="h-px w-3 shrink-0 bg-maroon" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8" data-reveal>
+      <h3 class="shrink-0 font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted">{ui.skills.tools}</h3>
+      <ul class="flex flex-wrap gap-2.5">
+        {tools.map((tool) => <li class="rounded-full border border-line bg-cream px-4 py-2 text-sm text-ink">{tool}</li>)}
+      </ul>
+    </div>
+
+    <div class="mt-20 flex items-center justify-between gap-4" data-reveal>
+      <h3 class="flex items-center gap-4 font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted">
+        <span class="h-px w-10 bg-maroon" aria-hidden="true"></span>
+        {ui.skills.softSkills}
+      </h3>
+      <button
+        type="button"
+        class="marquee-toggle items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-maroon hover:text-maroon"
+        data-marquee-toggle
+        data-label-pause={ui.skills.pause}
+        data-label-play={ui.skills.play}
+      >
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" data-icon-pause>
+          <path d="M2.5 1.5v7M7.5 1.5v7" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="hidden" data-icon-play>
+          <path d="M2.5 1.5 8.5 5l-6 3.5z" fill="currentColor" />
+        </svg>
+        <span data-marquee-label>{ui.skills.pause}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Marquee full-bleed. Salinan kedua hanya untuk loop visual (aria-hidden).
+       Berhenti saat hover/fokus atau lewat tombol; statis bila reduced motion. -->
+  <div class="marquee mt-8 border-y border-line py-8 sm:py-10" data-marquee>
+    {
+      [false, true].map((duplicate) => (
+        <ul class="marquee-track" aria-hidden={duplicate ? "true" : undefined}>
+          {softSkills.map((skill) => (
+            <li class="flex items-center gap-8 whitespace-nowrap sm:gap-12 font-serif text-4xl font-light tracking-tight text-ink sm:text-6xl lg:text-7xl">
+              <span class="size-2 rotate-45 bg-maroon sm:size-2.5" aria-hidden="true" />
+              {skill}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+  <div class="h-24 sm:h-32" aria-hidden="true"></div>
+</section>
+
+<script>
+  const marquee = document.querySelector<HTMLElement>("[data-marquee]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
+
+  if (marquee && toggle) {
+    const label = toggle.querySelector<HTMLElement>("[data-marquee-label]");
+    const iconPause = toggle.querySelector("[data-icon-pause]");
+    const iconPlay = toggle.querySelector("[data-icon-play]");
+    toggle.addEventListener("click", () => {
+      // Label tombol berganti (Jeda ↔ Putar), jadi tidak memakai aria-pressed.
+      const paused = !marquee.hasAttribute("data-paused");
+      marquee.toggleAttribute("data-paused", paused);
+      if (label) label.textContent = (paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? "";
+      iconPause?.classList.toggle("hidden", paused);
+      iconPlay?.classList.toggle("hidden", !paused);
+    });
+  }
+</script>

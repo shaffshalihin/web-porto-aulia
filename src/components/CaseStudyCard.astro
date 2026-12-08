@@ -1,0 +1,106 @@
+---
+// Kartu studi kasus: Konteks → Peran → Yang dilakukan → Hasil.
+// "featured" = kartu besar (gambar | teks, bisa dibalik); "compact" = kartu kecil di grid.
+import { profile } from "../data/profile";
+import CaseImage from "./CaseImage.astro";
+
+type CaseStudy = (typeof profile.caseStudies)[number];
+
+interface Props {
+  study: CaseStudy;
+  index: number;
+  variant: "featured" | "compact";
+  reverse?: boolean;
+}
+
+const { study, index, variant, reverse = false } = Astro.props;
+const labels = profile.ui.caseStudy;
+const featured = variant === "featured";
+const titleId = `studi-${study.slug}`;
+// Di kartu besar, label dan isi bersebelahan mulai ≥640px; di kartu kecil selalu bertumpuk.
+const dd = featured ? "-mt-3 sm:mt-0" : "-mt-3";
+---
+
+<article
+  class:list={[
+    "group overflow-hidden border border-line bg-paper transition-colors duration-300 hover:border-maroon/40",
+    featured ? "grid lg:grid-cols-12" : "flex flex-col",
+  ]}
+  aria-labelledby={titleId}
+  data-reveal
+>
+  <CaseImage
+    image={study.image}
+    title={study.title}
+    monogram={"monogram" in study ? study.monogram : undefined}
+    index={index}
+    sizes={featured ? "(min-width: 1024px) 45vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+    class={featured
+      ? `aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-full ${reverse ? "lg:order-2" : ""}`
+      : "aspect-[16/9]"}
+  />
+
+  <div class:list={[featured ? "p-7 sm:p-10 lg:col-span-7 lg:p-12 xl:p-14" : "flex flex-1 flex-col p-7 sm:p-8"]}>
+    <ul class="flex flex-wrap gap-2">
+      {
+        study.tags.map((tag) => (
+          <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{tag}</li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-muted">{study.org}</p>
+    <h3
+      id={titleId}
+      class:list={[
+        "mt-2 font-semibold leading-tight tracking-tight text-ink",
+        featured ? "text-3xl sm:text-4xl" : "text-2xl",
+      ]}
+    >
+      {study.title}
+    </h3>
+
+    <dl class:list={["mt-8 grid gap-5 text-base", featured && "sm:grid-cols-[8.5rem_1fr] sm:gap-x-6"]}>
+      <dt class="case-label">{labels.context}</dt>
+      <dd class:list={[dd, "leading-relaxed text-ink/80"]}>{study.context}</dd>
+
+      <dt class="case-label">{labels.role}</dt>
+      <dd class:list={[dd, "leading-relaxed text-ink/80"]}>{study.role}</dd>
+
+      <dt class="case-label">{labels.actions}</dt>
+      <dd class={dd}>
+        <ul class="grid gap-2.5">
+          {
+            study.actions.map((action) => (
+              <li class="flex gap-3 leading-relaxed text-ink/80">
+                <span class="mt-[0.8em] h-px w-3 shrink-0 bg-maroon" aria-hidden="true" />
+                <span>{action}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </dl>
+
+    <!-- Hasil: disorot marun. Panah bergeser saat kartu di-hover. -->
+    <div class:list={[featured ? "mt-8" : "mt-auto pt-8"]}>
+      <div class="border-l-2 border-maroon bg-maroon/[0.06] px-5 py-4">
+        <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-maroon">
+          {labels.result}
+          <svg
+            width="16"
+            height="10"
+            viewBox="0 0 16 10"
+            aria-hidden="true"
+            class="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
+          >
+            <path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </p>
+        <p class:list={["mt-2 font-serif leading-snug text-maroon", featured ? "text-xl sm:text-2xl" : "text-lg"]}>
+          {study.result}
+        </p>
+      </div>
+    </div>
+  </div>
+</article>

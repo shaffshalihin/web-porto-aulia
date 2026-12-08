@@ -1,0 +1,125 @@
+---
+import { profile } from "../data/profile";
+
+const { nav, navLabel, menu } = profile.ui;
+
+// Garis bawah marun muncul saat link aktif (data-active diisi oleh skrip di bawah).
+const underline =
+  "relative after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 data-active:text-ink data-active:after:scale-x-100 motion-reduce:after:transition-none";
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-cream">
+  <!-- Tinggi header total = --nav-height (termasuk border 1px), supaya Hero pas satu layar. -->
+  <nav class="page-container flex h-[calc(var(--nav-height)-1px)] items-center justify-between" aria-label={navLabel}>
+    <a href="#top" class="font-serif text-lg font-semibold tracking-tight text-ink hover:text-maroon">
+      {profile.name}
+    </a>
+
+    <ul class="hidden items-center gap-7 text-sm text-muted lg:flex">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class:list={["transition-colors hover:text-maroon", underline]} data-nav-link={item.id}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Menu mobile memakai <details>, jadi tetap bisa dibuka tanpa JS. -->
+    <details class="group lg:hidden" data-nav-menu>
+      <summary
+        class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink [&::-webkit-details-marker]:hidden"
+        data-nav-toggle
+      >
+        {menu}
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="transition-transform group-open:rotate-180">
+          <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+      </summary>
+      <div class="absolute inset-x-0 top-full border-y border-line bg-cream">
+        <ul class="page-container flex flex-col py-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-3 py-3 text-base text-ink hover:text-maroon data-active:text-maroon"
+                  data-nav-link={item.id}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const menuEl = document.querySelector<HTMLDetailsElement>("[data-nav-menu]");
+  const toggle = document.querySelector<HTMLElement>("[data-nav-toggle]");
+
+  if (menuEl && toggle) {
+    // Tutup panel setelah memilih tautan.
+    menuEl.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) menuEl.open = false;
+    });
+    // Escape menutup panel; fokus dikembalikan ke tombol Menu agar tidak hilang.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menuEl.open) return;
+      const focusInside = menuEl.contains(document.activeElement);
+      menuEl.open = false;
+      if (focusInside) toggle.focus();
+    });
+    // Klik di luar menu menutup panel.
+    document.addEventListener("click", (event) => {
+      if (menuEl.open && !menuEl.contains(event.target as Node)) menuEl.open = false;
+    });
+  }
+
+  // Active state: tandai link untuk section yang sedang melewati tengah layar.
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+  const ids = [...new Set([...links].map((link) => link.dataset.navLink!))];
+  const sections = ["top", ...ids]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  const setActive = (id: string | null) => {
+    links.forEach((link) => {
+      const active = link.dataset.navLink === id;
+      link.toggleAttribute("data-active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  // Section aktif = section terakhir yang tepi atasnya sudah melewati garis 40% layar.
+  let current: string | null | undefined;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let id: string | null = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) id = section.id;
+    }
+    if (id === "top") id = null;
+    if (id !== current) {
+      current = id;
+      setActive(id);
+    }
+  };
+  const schedule = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  schedule(); // baca layout di frame berikutnya (hindari forced reflow saat load)
+</script>
