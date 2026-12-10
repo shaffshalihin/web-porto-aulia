@@ -8,6 +8,7 @@ import educationPhoto from "../assets/images/education-cumlaude.jpg";
 import contactPhoto from "../assets/images/contact-stage.jpg";
 import caseTrackingImage from "../assets/images/case-tracking.jpg";
 import caseTeamImage from "../assets/images/case-team.jpg";
+import casePoliteiaImage from "../assets/images/case-politeia.jpg";
 import type { ImageMetadata } from "astro";
 
 /**
@@ -15,7 +16,8 @@ import type { ImageMetadata } from "astro";
  * Cara mengganti: simpan file (sudah diblur bila screenshot Bossman Coffee) di
  * src/assets/images/, impor di atas, lalu isi `image: { src: namaImpor, alt: "..." }`.
  */
-type CaseStudyImage = { src: ImageMetadata; alt: string } | null;
+// position: object-position opsional bila gambar tidak seproporsi kotak kartu (mis. poster potret).
+type CaseStudyImage = { src: ImageMetadata; alt: string; position?: string } | null;
 
 export const profile = {
   name: "Aulia Putri Kusumayani",
@@ -170,7 +172,11 @@ export const profile = {
       ],
       result:
         "100% KPI tercapai dan eksposur organisasi meluas lewat liputan media multiplatform.",
-      image: null as CaseStudyImage, // TODO: ganti placeholder
+      image: {
+        src: casePoliteiaImage,
+        alt: "Poster Politeia Partita 2024 bertema “Melodi Kekuasaan” dari HIMAPOL Unhas: Kamis, 2 Mei 2024 di Baruga AP. Pettarani, menampilkan Aru, Tari Pepe’-Pepe’, Legitimasi’s Choir, drama musikal, special perform, dan band.",
+        position: "50% 18%",
+      } as CaseStudyImage,
     },
     {
       slug: "procurement-purchase-order",

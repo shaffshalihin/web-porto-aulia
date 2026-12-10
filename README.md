@@ -49,6 +49,8 @@ Selama `image: null`, kartu studi kasus menampilkan placeholder bergaya (blok cr
 
 Gambar otomatis dioptimasi oleh `<Image>` Astro dan mendapat efek zoom halus saat kartu di-hover.
 
+Kotak gambar kartu berbentuk lanskap (4:3 di mobile). Untuk gambar potret seperti poster, tambahkan `position` (nilai CSS `object-position`, mis. `position: "50% 18%"`) supaya bagian penting tidak terpotong.
+
 ## File statis di `public/`
 
 - `cv-aulia-putri-kusumayani.pdf`: CV publik yang sudah diredaksi (tanpa nomor telepon). Jika file ini dihapus, tombol "Unduh CV" otomatis disembunyikan.
