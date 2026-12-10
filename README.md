@@ -23,10 +23,10 @@ Semua teks ada di **`src/data/profile.ts`**. Komponen di `src/components/` hanya
 | Hero | `name`, `role`, `tagline`, `photo`, `photoAlt` |
 | 01 Dampak | `highlights` (4 angka) |
 | 02 Tentang | `about`, `aboutPhoto` |
-| 03 Karier | `careerIntro`, `experience` (`type: "kerja"` / `"organisasi"`; `promotion` memberi penanda promosi) |
-| 04 Studi Kasus | `caseStudiesIntro`, `caseStudies` (`featured: true` = kartu besar) |
-| 05 Keahlian | `skillsIntro`, `skillGroups`, `tools`, `softSkills` |
-| 06 Pendidikan | `education` |
+| 03 Pendidikan | `education` |
+| 04 Karier | `careerIntro`, `experience` (`type: "kerja"` / `"organisasi"`; `promotion` memberi penanda promosi) |
+| 05 Studi Kasus | `caseStudiesIntro`, `caseStudies` (`featured: true` = kartu besar) |
+| 06 Keahlian | `skillsIntro`, `skillGroups`, `tools`, `softSkills` |
 | 07 Kontak | `contact` (email & LinkedIn saja) |
 | Meta tag / pratinjau tautan | `seo` |
 | Label tombol & navigasi | `ui` |

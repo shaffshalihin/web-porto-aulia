@@ -88,10 +88,10 @@ Website ini menonjolkan **hasil kerja dan dampak**, bukan teknologi. Jangan mena
 1. **Hero**: nama, satu kalimat positioning, foto, tombol "Unduh CV" (`public/cv-aulia-putri-kusumayani.pdf`; tombol otomatis disembunyikan bila file tidak ada) dan "Hubungi saya".
 2. **Angka dampak**: 4 angka dari `profile.highlights`.
 3. **Tentang**: 3–4 kalimat.
-4. **Perjalanan karier**: timeline vertikal dari `profile.experience`. Garis marun di kiri (mobile) atau tengah (≥1024px: periode di kiri, isi di kanan). Label kecil "Kerja"/"Organisasi" dari `type`. Item dengan `promotion` (Back Office Staff → Store Manager, 18 bulan) diberi titik marun penuh dan badge promosi.
-5. **Studi kasus**: kartu dari `profile.caseStudies` (`CaseStudyCard.astro`); yang `featured: true` tampil sebagai kartu besar bergantian kiri-kanan (gambar | teks), sisanya grid kartu kecil. Format: tag → Konteks → Peran → Yang dilakukan → Hasil (disorot marun). Hover halus: gambar sedikit zoom, panah di "Hasil" bergeser.
-6. **Keahlian**: 3 grup dari `profile.skillGroups` sebagai kolom, `tools` sebagai chip, `softSkills` sebagai marquee serif besar.
-7. **Pendidikan**: data dari `profile.education` (kampus, jurusan, masa studi, IPK, fokus kajian).
+4. **Pendidikan**: data dari `profile.education` (kampus, jurusan, masa studi, IPK, fokus kajian).
+5. **Perjalanan karier**: timeline vertikal dari `profile.experience`. Garis marun di kiri (mobile) atau tengah (≥1024px: periode di kiri, isi di kanan). Label kecil "Kerja"/"Organisasi" dari `type`. Item dengan `promotion` (Back Office Staff → Store Manager, 18 bulan) diberi titik marun penuh dan badge promosi.
+6. **Studi kasus**: kartu dari `profile.caseStudies` (`CaseStudyCard.astro`); yang `featured: true` tampil sebagai kartu besar bergantian kiri-kanan (gambar | teks), sisanya grid kartu kecil. Format: tag → Konteks → Peran → Yang dilakukan → Hasil (disorot marun). Hover halus: gambar sedikit zoom, panah di "Hasil" bergeser.
+7. **Keahlian**: 3 grup dari `profile.skillGroups` sebagai kolom, `tools` sebagai chip, `softSkills` sebagai marquee serif besar.
 8. **Kontak**: judul besar "Mari bekerja sama.", tombol email (`mailto:`), LinkedIn, dan Unduh CV. Lalu footer kecil.
 
 Navigasi atas sticky sederhana dengan anchor ke section; setiap id di `profile.ui.nav` harus punya section dengan id yang sama.

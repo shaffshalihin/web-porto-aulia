@@ -276,10 +276,10 @@ export const profile = {
     nav: [
       { id: "dampak", label: "Dampak" },
       { id: "tentang", label: "Tentang" },
+      { id: "pendidikan", label: "Pendidikan" },
       { id: "karier", label: "Karier" },
       { id: "studi-kasus", label: "Studi Kasus" },
       { id: "keahlian", label: "Keahlian" },
-      { id: "pendidikan", label: "Pendidikan" },
       { id: "kontak", label: "Kontak" },
     ],
     navLabel: "Navigasi utama",
