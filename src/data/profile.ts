@@ -7,6 +7,7 @@ import aboutPhoto from "../assets/images/about-graduation.jpg";
 import educationPhoto from "../assets/images/education-cumlaude.jpg";
 import contactPhoto from "../assets/images/contact-stage.jpg";
 import caseTrackingImage from "../assets/images/case-tracking.jpg";
+import caseTeamImage from "../assets/images/case-team.jpg";
 import type { ImageMetadata } from "astro";
 
 /**
@@ -149,7 +150,10 @@ export const profile = {
       result:
         "Produktivitas tim terdorong dan tingkat pergantian staf (turnover) berkurang.",
       // TODO: angka turnover / jumlah staf yang dipimpin, jika boleh dipublikasikan
-      image: null as CaseStudyImage, // TODO: ganti placeholder — WAJIB diblur (nama staf)
+      image: {
+        src: caseTeamImage,
+        alt: "Jadwal shift mingguan staf toko (pagi, malam, dan libur) untuk dua minggu, ditumpuk dengan rekap absensi bulanan per karyawan. Nama staf dan jam absensi sengaja diburamkan.",
+      } as CaseStudyImage,
     },
     {
       slug: "politeia-partita-2024",
