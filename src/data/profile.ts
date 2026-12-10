@@ -6,6 +6,7 @@ import heroPhoto from "../assets/images/aulia-hero.jpg";
 import aboutPhoto from "../assets/images/about-graduation.jpg";
 import educationPhoto from "../assets/images/education-cumlaude.jpg";
 import contactPhoto from "../assets/images/contact-stage.jpg";
+import caseTrackingImage from "../assets/images/case-tracking.jpg";
 import type { ImageMetadata } from "astro";
 
 /**
@@ -126,7 +127,10 @@ export const profile = {
       result:
         "Pelaporan operasional harian lebih akurat sehingga keputusan bisa diambil lebih cepat dan tepat.",
       // TODO: tambahkan angka jika ada (mis. selisih kas turun X%, waktu laporan dari X jam ke Y menit)
-      image: null as CaseStudyImage, // TODO: ganti placeholder — WAJIB diblur
+      image: {
+        src: caseTrackingImage,
+        alt: "Kolase spreadsheet operasional toko: rekap penjualan harian per menu (tunai dan QRIS), stok gelas masuk dan keluar per hari, stok barang harian, serta daftar master barang. Angka, merek, dan catatan sengaja diburamkan.",
+      } as CaseStudyImage,
     },
     {
       slug: "manajemen-tim-toko",
