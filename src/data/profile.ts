@@ -9,6 +9,7 @@ import contactPhoto from "../assets/images/contact-stage.jpg";
 import caseTrackingImage from "../assets/images/case-tracking.jpg";
 import caseTeamImage from "../assets/images/case-team.jpg";
 import caseProcurementImage from "../assets/images/case-procurement.jpg";
+import caseKaderisasiImage from "../assets/images/case-kaderisasi.jpg";
 import casePoliteiaImage from "../assets/images/case-politeia.jpg";
 import type { ImageMetadata } from "astro";
 
@@ -214,7 +215,10 @@ export const profile = {
         "Mengembangkan strategi rekrutmen dan retensi.",
       ],
       result: "Retensi kader aktif mencapai lebih dari 50%.",
-      image: null as CaseStudyImage, // TODO: ganti placeholder
+      image: {
+        src: caseKaderisasiImage,
+        alt: "Poster daftar anggota HIMAPOL FISIP Unhas bernuansa marun, dengan potret Aulia Putri Kusumayani berseragam himpunan diperbesar di sampingnya. Wajah dan nama anggota lain sengaja diburamkan.",
+      } as CaseStudyImage,
     },
     // TODO: jika menargetkan bidang riset/kebijakan, tambahkan studi kasus
     // ringkasan skripsi atau policy brief di sini.
