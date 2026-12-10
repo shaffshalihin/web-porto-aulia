@@ -8,6 +8,7 @@ import educationPhoto from "../assets/images/education-cumlaude.jpg";
 import contactPhoto from "../assets/images/contact-stage.jpg";
 import caseTrackingImage from "../assets/images/case-tracking.jpg";
 import caseTeamImage from "../assets/images/case-team.jpg";
+import caseProcurementImage from "../assets/images/case-procurement.jpg";
 import casePoliteiaImage from "../assets/images/case-politeia.jpg";
 import type { ImageMetadata } from "astro";
 
@@ -193,7 +194,10 @@ export const profile = {
         "Memastikan akurasi jumlah, spesifikasi, harga satuan, dan jadwal pembayaran.",
       ],
       result: "Stok tetap terjaga dan rantai pasok berjalan lancar.",
-      image: null as CaseStudyImage, // TODO: ganti placeholder — WAJIB diblur (nama supplier, harga)
+      image: {
+        src: caseProcurementImage,
+        alt: "Tumpukan dokumen pengadaan dari beberapa supplier: sales order, invoice, quotation, faktur, dan nota pembelian bahan baku serta perlengkapan toko. Nama supplier, harga, kontak, dan nomor rekening sengaja diburamkan.",
+      } as CaseStudyImage,
     },
     {
       slug: "kaderisasi-himapol",
