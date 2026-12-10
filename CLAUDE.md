@@ -109,7 +109,7 @@ Navigasi atas sticky sederhana dengan anchor ke section; setiap id di `profile.u
 - Semua gambar punya `alt` yang bermakna; pakai `<Image>` Astro untuk optimasi.
 - Kontras teks minimal WCAG AA.
 - Meta tag lengkap dari `profile.seo`: title, description, Open Graph + Twitter card. Gambar OG statis `public/og-image.jpg` 1200×630 (foto hero + nama + peran, palet situs). Favicon: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`.
-- `site` di `astro.config.mjs` masih placeholder (`TODO domain`); wajib diganti domain final agar URL kanonik & `og:image` benar.
+- `site` di `astro.config.mjs` = `https://web-porto-aulia.vercel.app` (Vercel, dari GitHub `shaffshalihin/web-porto-aulia`). Jika pindah ke domain sendiri, ganti `site` agar URL kanonik & `og:image` benar.
 - Target Lighthouse ≥ 95 untuk Performance, Accessibility, SEO.
 
 ## Cara kerja

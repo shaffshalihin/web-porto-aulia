@@ -62,7 +62,7 @@ Kotak gambar kartu berbentuk lanskap (4:3 di mobile). Untuk gambar potret sepert
 1. Push repo ini ke GitHub.
 2. Di [vercel.com](https://vercel.com), pilih **Add New → Project**, lalu impor repo tersebut.
 3. Vercel mengenali Astro otomatis: build command `npm run build`, output `dist`. Klik **Deploy**.
-4. Setelah domain final diketahui (domain `*.vercel.app` atau domain sendiri), ganti `site` di `astro.config.mjs` (baris bertanda `TODO domain`), lalu commit & push. Ini diperlukan agar URL kanonik dan gambar pratinjau tautan (`og:image`) memakai alamat yang benar.
+4. `site` di `astro.config.mjs` diisi `https://web-porto-aulia.vercel.app`. Jika Vercel memberi alamat lain (nama proyek sudah dipakai) atau nanti memakai domain sendiri, ganti `site`, lalu commit & push. Ini diperlukan agar URL kanonik dan gambar pratinjau tautan (`og:image`) memakai alamat yang benar.
 5. Cek pratinjau tautan dengan [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 
 Setiap push ke branch utama akan otomatis di-deploy ulang.
